@@ -545,7 +545,7 @@ cloud.on('point', p => {
     ui.alarm = { key: p.id, t: p.t }; saveUI();
     cloud.addFeed('alarm', SENSORS[p.id].verb, { sensor: p.id });
     renderHero(); renderSensors(); renderFeed();
-    if (tab === 'home') { const hr = $('#h-hero').getBoundingClientRect(); if (hr.bottom < 0 || hr.top > innerHeight) $('#h-hero').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (tab === 'home') { const hr = $('#h-hero').getBoundingClientRect(); if (hr.top < 0 || hr.top > innerHeight - 80) $('#h-hero').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else toast('警報：' + SENSORS[p.id].verb);
     if (navigator.vibrate) try { navigator.vibrate(200); } catch (e) { }
   } else if (tab === 'home') renderClimate();
