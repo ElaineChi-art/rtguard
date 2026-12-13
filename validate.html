@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>驗證報告｜居安守護器</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 26px 20px 80px; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  .kpi { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px; }
+  .kpi b { font-size: 34px; font-weight: 600; display: block; letter-spacing: -.5px; }
+  .kpi span { color: var(--ink3); font-size: 13px; }
+  .method { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px; }
+  .method p, .method li { color: var(--ink2); font-size: 14.5px; }
+  .grp { margin-top: 26px; }
+  .grp h3 { font-size: 17px; margin: 0 0 10px; }
+  .row { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 8px; }
+  .row .hd { display: flex; gap: 10px; align-items: flex-start; }
+  .row .nm { flex: 1; font-weight: 600; font-size: 14.5px; }
+  .row .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .row .vs div { background: var(--card2); border-radius: 10px; padding: 8px 10px; font: 12px/1.5 var(--mono); word-break: break-all; max-height: 150px; overflow: auto; }
+  .row .vs small { display: block; font-family: var(--font); color: var(--ink3); font-size: 11.5px; margin-bottom: 2px; }
+  .row .note { color: var(--ink3); font-size: 12.5px; margin-top: 6px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } .row .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./#dev">← 回到居安守護器</a>
+  <h1 style="font-size:30px;margin:14px 0 4px">驗證報告：網頁模擬器 vs. 真韌體</h1>
+  <div class="muted">真韌體在 Renode 虛擬 STM32F407 上執行（2026-12-13 錄製）；網頁模擬器在你的瀏覽器裡現場重跑一次再比對。</div>
+  <div class="kpis" id="kpis"></div>
+  <div class="method">
+    <h3 style="margin-top:0">怎麼驗證的</h3>
+    <ol>
+      <li><b>錄真韌體</b>：把第 11 章智慧保全系統、第 10 章溫濕度上傳兩份 RT-Thread 3.1.2 韌體（C 語言，GCC 編譯）放進 Renode 虛擬開發板執行，用腳本做固定的一串操作：開機、下 msh 指令、觸發 433MHz 感測器、從雲端下命令、改感測器溫濕度。錄下序列埠輸出、蜂鳴器腳位、步進馬達步數，以及網路線上的 MQTT 封包（tcpdump）。</li>
+      <li><b>重跑模擬器</b>：這一頁用同樣的操作順序，在瀏覽器裡跑網頁版的模擬韌體（約 0.1 秒跑完 2 分鐘的虛擬時間）。</li>
+      <li><b>逐項比較</b>：序列埠文字逐行比、MQTT 封包逐位元組比、馬達步數與蜂鳴器狀態比、時間差比。</li>
+    </ol>
+    <h3>要誠實說明的地方</h3>
+    <ul>
+      <li><b>這是「一致性檢查」，不是盲測</b>：模擬器是看著這份錄製結果寫出來、調整過的（例如物件名稱、記憶體用量）。所以「全部通過」代表模擬器重現了這些情境，不代表沒錄到的情境也一定一樣。</li>
+      <li>為了補這個缺口，模擬器寫完、<b>程式凍結</b>之後，又錄了一組模擬器沒看過的新情境（保留測試），結果在最下面另外列出。</li>
+      <li>標成「參考」的項目（堆疊峰值、已用記憶體）是用實測值校準的，不算驗證。</li>
+      <li>真韌體的雲端是本機的替代 OneNET 伺服器，網頁版是瀏覽器裡的模擬雲端；兩邊都不是真的 OneNET。</li>
+      <li>這裡比的是「外部看得到的行為」。模擬器不是逐指令的 CPU 模擬，CPU 使用率等數字是估計值。</li>
+    </ul>
+    <div class="row" style="margin:14px 0 0;box-shadow:none;background:var(--card2)"><button class="btn primary" id="rerun">在我的瀏覽器重跑一次</button> <span class="muted" id="took" style="margin-left:8px"></span></div>
+  </div>
+  <div class="filters seg" id="flt" style="display:inline-flex"><button data-f="all" aria-pressed="true">全部</button><button data-f="nonpass">只看不一致</button></div>
+  <div id="out"></div>
+  <div id="holdout"></div>
+</main>
+<script type="module">
+import { runValidation } from './js/validate.js';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const TAG = { pass: ['ok', '一致'], fail: ['bad', '不一致'], warn: ['warn', '有差異'], info: ['', '參考'] };
+let last = null, filter = 'all';
+function render(r) {
+  last = r;
+  const c = { pass: 0, fail: 0, warn: 0, info: 0 }; r.checks.forEach(x => c[x.status]++);
+  document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${r.checks.length}</b><span>比對項目</span></div><div class="kpi"><b style="color:var(--ok)">${c.pass}</b><span>一致</span></div><div class="kpi"><b style="color:var(--warn)">${c.warn + c.fail}</b><span>有差異／不一致</span></div><div class="kpi"><b>${c.info}</b><span>參考（校準值，不算）</span></div>`;
+  document.getElementById('took').textContent = `模擬器跑完用了 ${r.ms.toFixed(0)} 毫秒`;
+  const groups = {};
+  r.checks.filter(x => filter === 'all' || x.status !== 'pass').forEach(x => (groups[x.group] ||= []).push(x));
+  document.getElementById('out').innerHTML = Object.entries(groups).map(([g, xs]) => `<div class="grp"><h3>${esc(g)}</h3>${xs.map(x => `<div class="row"><div class="hd"><span class="nm">${esc(x.name)}</span><span class="tag ${TAG[x.status][0]}">${TAG[x.status][1]}</span></div>
+    <div class="vs"><div><small>真韌體（Renode）</small>${esc(x.real)}</div><div><small>網頁模擬器</small>${esc(x.sim)}</div></div>${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}</div>`).join('')}</div>`).join('') || '<p class="muted">沒有不一致的項目</p>';
+}
+async function go() {
+  document.getElementById('rerun').disabled = true;
+  const r = await runValidation('data/renode-trace.json');
+  render(r);
+  document.getElementById('rerun').disabled = false;
+  try {
+    const h = await (await fetch('data/holdout.json')).json();
+    const c = { pass: 0, fail: 0, warn: 0 }; h.checks.forEach(x => c[x.status] = (c[x.status] || 0) + 1);
+    document.getElementById('holdout').innerHTML = `<div class="grp"><h3>保留測試（模擬器沒看過的新情境，錄於程式凍結之後）</h3>
+      <div class="method"><p>${esc(h.summary)}</p><p><b>結果：${h.checks.length} 項中 ${c.pass} 項一致、${(c.fail || 0) + (c.warn || 0)} 項不一致。</b>${h.after ? esc(h.after) : ''}</p></div>
+      ${h.checks.map(x => `<div class="row"><div class="hd"><span class="nm">${esc(x.name)}</span><span class="tag ${TAG[x.status][0]}">${TAG[x.status][1]}</span></div><div class="vs"><div><small>真韌體（Renode）</small>${esc(x.real)}</div><div><small>網頁模擬器（凍結版）</small>${esc(x.sim)}</div></div>${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}</div>`).join('')}</div>`;
+  } catch (e) { }
+}
+document.getElementById('rerun').onclick = go;
+document.getElementById('flt').onclick = e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('#flt button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (last) render(last); };
+go();
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="居安">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="居安守護器：在瀏覽器裡跑的虛擬智慧裝置（RT-Thread 風格韌體模擬）＋手機控制面板">
+<title>居安守護器</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="主選單">
+    <div class="brand"><div class="brand-logo" id="logo1"></div><div><b>居安守護器</b><small>虛擬智慧裝置</small></div></div>
+    <button class="nav-btn" data-tab="home"></button>
+    <button class="nav-btn" data-tab="history"></button>
+    <button class="nav-btn" data-tab="world"></button>
+    <button class="nav-btn" data-tab="dev"></button>
+    <div class="side-foot">所有運算都在你的瀏覽器裡執行，不需要帳號。<br><a href="#" data-about>這是什麼？誠實說明</a> · <a href="validate.html">驗證報告</a></div>
+  </nav>
+  <main>
+    <!-- 首頁 -->
+    <section class="page" id="p-home" data-page="home">
+      <div class="top">
+        <div><h1>客廳</h1><div class="sub">居安守護器 · <span id="h-sub">開機中…</span></div></div>
+        <div class="top-right">
+          <span class="pill" title="裝置上的 LED0（PF9）：韌體 main 執行緒每 0.5 秒切換一次"><span class="dot led" id="h-led"></span><span id="h-led-t">心跳</span></span>
+          <span class="pill" id="h-net"><span class="dot"></span><span>連線中</span></span>
+          <button class="icon-btn" data-about aria-label="說明"></button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card hero c12" id="h-hero"></div>
+        <div class="card c7" id="h-climate"></div>
+        <div class="card c5" id="h-sensors-card"><h2>安全感測器<span class="right">433MHz 無線</span></h2><div class="sensors" id="h-sensors"></div></div>
+        <div class="card c7" id="h-vent"></div>
+        <div class="card c5"><h2>最近動態<span class="right"><a href="#" data-goto="history" style="color:inherit">全部</a></span></h2><ul class="feed" id="h-feed"></ul></div>
+        <div class="card c12"><h2>快速模擬<span class="right">扮演真實世界・更多在「模擬環境」</span></h2><div class="chips" id="h-qs"></div></div>
+      </div>
+    </section>
+
+    <!-- 紀錄 -->
+    <section class="page hidden" id="p-history" data-page="history">
+      <div class="top"><div><h1>紀錄</h1><div class="sub">雲端收到的資料點與事件（存在這台裝置的瀏覽器裡）</div></div>
+        <div class="top-right"><div class="seg" id="r-range"><button data-r="300000">5 分鐘</button><button data-r="1800000" aria-pressed="true">30 分鐘</button><button data-r="0">全部</button></div></div></div>
+      <div class="grid">
+        <div class="card c12"><h2>溫度與濕度<span class="right" id="r-count"></span></h2><canvas class="chart" id="r-chart" role="img" aria-label="溫濕度歷史曲線"></canvas><div class="legend" style="color:var(--ink3)"><span><i style="background:#ff7a45"></i>溫度 °C（左軸）</span><span><i style="background:#2b8cbe"></i>濕度 %RH（右軸）</span></div></div>
+        <div class="card c7"><h2>事件</h2><div class="scroll" style="max-height:420px"><ul class="feed" id="r-feed"></ul></div></div>
+        <div class="card c5"><h2>App 下過的命令</h2><div class="scroll" style="max-height:420px"><table class="tbl"><thead><tr><th>時間</th><th>命令</th><th>狀態</th></tr></thead><tbody id="r-cmds"></tbody></table></div>
+          <button class="btn sm danger" id="r-clear" style="margin-top:12px">清除本機紀錄</button></div>
+      </div>
+    </section>
+
+    <!-- 模擬環境 -->
+    <section class="page hidden" id="p-world" data-page="world">
+      <div class="top"><div><h1>模擬環境</h1><div class="sub">扮演裝置周圍的真實世界</div></div></div>
+      <div class="sim-note">這台守護器是<b>虛擬的</b>：沒有真的感測器，所以由你在這裡「製造」溫度、濕度、開門、冒煙、有人走過。裝置韌體會像真的一樣用感測器驅動程式讀到這些變化、經 MQTT 上傳雲端，App 再從雲端看到結果。</div>
+      <div class="grid">
+        <div class="card c6"><h2>室內溫濕度（DHT11 感測器）<span class="right">量程 0–50°C · 20–90%</span></h2>
+          <div class="slider-row"><label for="w-t">溫度</label><input type="range" id="w-t" min="0" max="50" step="1"><output id="w-to"></output></div>
+          <div class="slider-row"><label for="w-h">濕度</label><input type="range" id="w-h" min="20" max="90" step="1"><output id="w-ho"></output></div>
+          <div class="chips" id="w-presets"></div>
+          <div class="foot-note">裝置每 5.5 秒讀一次感測器並上傳；改了之後最慢 5.5 秒 App 才看得到（跟真的一樣）。</div>
+        </div>
+        <div class="card c6"><h2>觸發無線感測器</h2><div class="trig" id="w-trig"></div></div>
+        <div class="card c6"><h2>情境劇本</h2><div class="chips" id="w-scen"></div><div class="foot-note" id="w-scen-st">選一個劇本，系統會依時間自動觸發一連串事件。</div></div>
+        <div class="card c6"><h2>裝置與網路</h2>
+          <div class="switch"><div>網路線已接上<small>拔掉後裝置會斷線、每 5 秒重試；溫濕度上傳任務會照書上的寫法直接結束</small></div><button class="tog" role="switch" id="w-cable" aria-checked="true" aria-label="網路線"></button></div>
+          <div class="switch"><div>重新開機<small>韌體重新啟動：計數器歸零、重新連雲端（約 7 秒）</small></div><button class="btn sm" id="w-reboot">重新開機</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 開發者 -->
+    <section class="page hidden" id="p-dev" data-page="dev">
+      <div class="top"><div><h1>開發者模式</h1><div class="sub">看韌體內部：執行緒、號誌、信箱、腳位、封包</div></div></div>
+      <div class="dev dev-wrap">
+        <div class="dev-head"><b>STM32F407 · RT-Thread 3.1.2（模擬）</b>
+          <span class="stat">tick <span id="d-tick">0</span></span><span class="stat">切換 <span id="d-sw">0</span></span><span class="stat">CPU <span id="d-cpu">0</span>%</span><span class="stat">heap <span id="d-heap">0</span> B</span>
+          <span style="margin-left:auto"><a href="validate.html">與 Renode 真韌體比對 →</a></span></div>
+        <div class="grid">
+          <div class="card c7"><h2>序列埠主控台（msh）<span class="right">UART1 115200</span></h2>
+            <div class="term" id="d-term" aria-live="off"></div>
+            <form class="term-in" id="d-form"><input id="d-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入指令，例如 list_thread" aria-label="msh 指令"><button>送出</button></form>
+            <div class="qcmd" id="d-q"></div></div>
+          <div class="card c5"><h2>執行緒<span class="right">優先權數字越小越優先</span></h2><div class="scroll" style="max-height:none"><table class="tbl"><thead><tr><th>名稱</th><th>優先</th><th>狀態</th><th>CPU</th><th>堆疊峰值</th></tr></thead><tbody id="d-thr"></tbody></table></div>
+            <h2 style="margin-top:14px">排程時間軸<span class="right">最近 3 秒，每格 1 ms</span></h2><canvas class="dcv" id="d-gantt" height="170"></canvas></div>
+          <div class="card c7"><h2>邏輯分析儀<span class="right">最近 4 秒</span></h2><canvas class="dcv" id="d-logic" height="230"></canvas></div>
+          <div class="card c5"><h2>號誌與信箱（IPC）</h2><div class="ipc" id="d-ipc"></div></div>
+          <div class="card c6"><h2>DHT11 上一次讀取<span class="right" id="d-dht-t"></span></h2><canvas class="dcv" id="d-wave" height="90"></canvas><div class="bits" id="d-bits" style="margin-top:8px"></div><div class="bytes" id="d-bytes"></div></div>
+          <div class="card c6"><h2>MQTT 封包<span class="right">點一下看位元組</span></h2><div class="scroll" id="d-pk"></div></div>
+          <div class="card c6"><h2>UART3（433MHz 模組 → MCU，9600 b/s）</h2><div class="hexline" id="d-u3"></div>
+            <h2 style="margin-top:14px">步進馬達（ULN2003 → 28BYJ-48）</h2><div id="d-motor" class="ipc"></div></div>
+          <div class="card c6"><h2>故障注入與實驗</h2>
+            <div class="switch"><div>使用書上原版命令回呼<small>收到的命令後面沒有字串結尾 0：先送 beepclose 再送 forward，會讀成 forwardse，馬達不轉</small></div><button class="tog" role="switch" id="d-bug" aria-checked="false" aria-label="原版回呼"></button></div>
+            <div class="switch"><div>送 1 個雜訊位元組到 UART3<small>韌體每 6 個位元組比對一次、沒有重新對齊：之後的感測器訊號都會錯位</small></div><button class="btn sm" id="d-noise">送出 0xAA</button></div>
+            <div class="switch"><div>直接在主控台下指令<small>例如 uln2003_forwards、beep_open、dht11_read</small></div><button class="btn sm" id="d-demo">示範一輪</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="tabbar" aria-label="分頁">
+    <button data-tab="home"></button><button data-tab="history"></button><button data-tab="world"></button><button data-tab="dev"></button>
+  </nav>
+</div>
+
+<dialog id="about"><div class="dlg">
+  <h3>居安守護器是什麼？</h3>
+  <p>一台「虛擬的智慧居家守護裝置」加上它的手機控制面板。裝置偵測溫濕度、門被打開、煙霧、有人移動，有警報蜂鳴器和一個步進馬達帶動的通風窗；App 透過雲端看狀態、下命令。</p>
+  <h4>哪些是真的、哪些是模擬</h4>
+  <ul>
+    <li><b>裝置韌體是模擬的</b>：真正的韌體是 C 語言，跑在 STM32F407 微控制器與 RT-Thread 3.1.2 即時作業系統上。網頁沒辦法執行那個二進位檔，所以這裡用 JavaScript 重新寫了一個「行為相同」的模擬器：有執行緒、優先權排程、號誌、信箱、序列埠中斷、msh 指令列。</li>
+    <li><b>行為有拿真韌體比對過</b>：同一份韌體在電腦上的 Renode 虛擬開發板實際執行，錄下序列埠輸出、網路封包、馬達步數，跟這個模擬器逐項比較，結果在<a href="validate.html">驗證報告</a>。比對沒涵蓋到的地方也寫在那裡。</li>
+    <li><b>雲端是模擬的</b>：一個在你瀏覽器裡跑的 MQTT 平台（模仿 OneNET 的資料點格式）。不連任何外部伺服器，資料只存在這個瀏覽器。</li>
+    <li><b>感測器是模擬的</b>：在「模擬環境」分頁由你製造溫度、開門等事件。</li>
+    <li><b>整合版和書上範例的差別</b>：溫濕度上傳（原本要在主控台手動輸入指令啟動）改成開機自動啟動，並等 MQTT 連上才開始；保全系統部分照原本流程。</li>
+  </ul>
+  <h4>出處與授權</h4>
+  <p>裝置行為對照《嵌入式物聯網動手開發指南》第 10、11 章範例的執行結果；本站沒有收錄書中的文字、圖片或程式碼。msh 指令的輸出格式依照 <a href="https://github.com/RT-Thread/rt-thread" target="_blank" rel="noopener">RT-Thread</a>（Apache License 2.0）的公開原始碼重新實作。本站程式碼以 MIT 授權。</p>
+  <h4>限制</h4>
+  <ul>
+    <li>分頁在背景時瀏覽器會降速，裝置時間可能暫停或跳動。</li>
+    <li>CPU 使用率、堆疊峰值、記憶體數字是依實測校準的估計，不是逐指令計算。</li>
+    <li>不能控制真的硬體；它是學習與展示用的產品原型。</li>
+  </ul>
+</div><div class="dlg-foot"><button class="btn primary" id="about-close">知道了</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

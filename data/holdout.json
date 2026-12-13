@@ -1,0 +1,251 @@
+{
+ "summary": "情境：剛開機就反轉兩次、正轉三次、再反轉（測換方向少一步）；觸發門磁後解除；送 1 個雜訊位元組讓 6 位元組框架錯位，再觸發門磁、煙感（應該都認不出來），補 5 個位元組讓它對齊，再觸發紅外；主控台下 uln2003_backwards、list_timer、beep_close、list_sem、list_thread；最後靜置 40 秒看心跳。",
+ "checks": [
+  {
+   "name": "雲端命令：backward（輸出）",
+   "real": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 8\",\"recv msg is backward\"]",
+   "sim": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 8\",\"recv msg is backward\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "雲端命令：backward（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":-3,\"fwd\":0,\"back\":3}",
+   "sim": "{\"beep\":false,\"steps\":-3,\"fwd\":0,\"back\":3}",
+   "status": "pass"
+  },
+  {
+   "name": "雲端命令：backward（輸出）",
+   "real": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 8\",\"recv msg is backward\"]",
+   "sim": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 8\",\"recv msg is backward\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "雲端命令：backward（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":-7,\"fwd\":0,\"back\":7}",
+   "sim": "{\"beep\":false,\"steps\":-7,\"fwd\":0,\"back\":7}",
+   "status": "pass"
+  },
+  {
+   "name": "雲端命令：forward（輸出）",
+   "real": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 7\",\"recv msg is forward\"]",
+   "sim": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 7\",\"recv msg is forward\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "雲端命令：forward（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":-4,\"fwd\":3,\"back\":7}",
+   "sim": "{\"beep\":false,\"steps\":-4,\"fwd\":3,\"back\":7}",
+   "status": "pass"
+  },
+  {
+   "name": "雲端命令：forward（輸出）",
+   "real": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 7\",\"recv msg is forward\"]",
+   "sim": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 7\",\"recv msg is forward\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "雲端命令：forward（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":0,\"fwd\":7,\"back\":7}",
+   "sim": "{\"beep\":false,\"steps\":0,\"fwd\":7,\"back\":7}",
+   "status": "pass"
+  },
+  {
+   "name": "雲端命令：forward（輸出）",
+   "real": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 7\",\"recv msg is forward\"]",
+   "sim": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 7\",\"recv msg is forward\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "雲端命令：forward（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":4,\"fwd\":11,\"back\":7}",
+   "sim": "{\"beep\":false,\"steps\":4,\"fwd\":11,\"back\":7}",
+   "status": "pass"
+  },
+  {
+   "name": "雲端命令：backward（輸出）",
+   "real": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 8\",\"recv msg is backward\"]",
+   "sim": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 8\",\"recv msg is backward\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "雲端命令：backward（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "sim": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "status": "pass"
+  },
+  {
+   "name": "433MHz 觸發：gate（輸出）",
+   "real": "[\"[433MHz] gate: door opened!\",\"[D/onenet.task] buffer :{\\\"gate\\\":2}\"]",
+   "sim": "[\"[433MHz] gate: door opened!\",\"[D/onenet.task] buffer :{\\\"gate\\\":2}\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "433MHz 觸發：gate（蜂鳴器／馬達）",
+   "real": "{\"beep\":true,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "sim": "{\"beep\":true,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "status": "pass"
+  },
+  {
+   "name": "雲端命令：beepclose（輸出）",
+   "real": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 9\",\"recv msg is beepclose\"]",
+   "sim": "[\"[D/onenet.mqtt] topic $creq/<uuid> receive a message\",\"[D/onenet.mqtt] message length is 9\",\"recv msg is beepclose\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "雲端命令：beepclose（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "sim": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "status": "pass"
+  },
+  {
+   "name": "433MHz 送原始位元組：AA（輸出）",
+   "real": "[]",
+   "sim": "[]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "433MHz 送原始位元組：AA（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "sim": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "status": "pass"
+  },
+  {
+   "name": "433MHz 觸發：gate（輸出）",
+   "real": "[]",
+   "sim": "[]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "433MHz 觸發：gate（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "sim": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "status": "pass"
+  },
+  {
+   "name": "433MHz 觸發：smoke（輸出）",
+   "real": "[]",
+   "sim": "[]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "433MHz 觸發：smoke（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "sim": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "status": "pass"
+  },
+  {
+   "name": "433MHz 送原始位元組：00 00 00 00 00（輸出）",
+   "real": "[]",
+   "sim": "[]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "433MHz 送原始位元組：00 00 00 00 00（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "sim": "{\"beep\":false,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "status": "pass"
+  },
+  {
+   "name": "433MHz 觸發：infrared（輸出）",
+   "real": "[\"[433MHz] infrared: someone is moving!\",\"[D/onenet.task] buffer :{\\\"infrared\\\":2}\"]",
+   "sim": "[\"[433MHz] infrared: someone is moving!\",\"[D/onenet.task] buffer :{\\\"infrared\\\":2}\"]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "433MHz 觸發：infrared（蜂鳴器／馬達）",
+   "real": "{\"beep\":true,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "sim": "{\"beep\":true,\"steps\":1,\"fwd\":11,\"back\":10}",
+   "status": "pass"
+  },
+  {
+   "name": "msh 指令：uln2003_backwards（輸出）",
+   "real": "[]",
+   "sim": "[]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "msh 指令：uln2003_backwards（蜂鳴器／馬達）",
+   "real": "{\"beep\":true,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "sim": "{\"beep\":true,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "status": "pass"
+  },
+  {
+   "name": "msh 指令：list_timer（輸出）",
+   "real": "[[\"mqtt0\",\"0x00004e20\",\"activated\"],[\"serial\",\"0x00000000\",\"deactivated\"],[\"phy\",\"0x000003e8\",\"activated\"],[\"tshell\",\"0x0000000a\",\"deactivated\"],[\"tcpip\",\"0x00000064\",\"activated\"],[\"etx\",\"0x00000000\",\"deactivated\"],[\"erx\",\"0x00000000\",\"deactivated\"],[\"tidle\",\"0x00000000\",\"deactivated\"],[\"main\",\"0x000001f4\",\"activated\"]]",
+   "sim": "[[\"mqtt0\",\"0x00002328\",\"activated\"],[\"serial\",\"0x00000000\",\"deactivated\"],[\"phy\",\"0x000003e8\",\"activated\"],[\"tshell\",\"0x0000000a\",\"deactivated\"],[\"tcpip\",\"0x00000064\",\"activated\"],[\"etx\",\"0x00000000\",\"deactivated\"],[\"erx\",\"0x00000000\",\"deactivated\"],[\"tidle\",\"0x00000000\",\"deactivated\"],[\"main\",\"0x000001f4\",\"activated\"]]",
+   "status": "fail",
+   "note": "唯一不一致：mqtt0 的週期值＝「20 秒 − 距上次心跳經過的整數秒」，取決於當下時間點。實機那一刻 timeout − current tick ≈ 17.7 秒，表示 2.3 秒前剛送完心跳、重新等滿 20 秒（0x4e20）；模擬器每步間隔固定 2.5 秒（實機約 2.7–3 秒），那一刻距上次心跳約 11 秒，所以是 0x2328（9 秒）。其他執行緒的週期都一致。判斷是比對時間軸沒對齊造成的，不是模型錯，但仍照實列為不一致；模擬器沒有因此修改。"
+  },
+  {
+   "name": "msh 指令：list_timer（蜂鳴器／馬達）",
+   "real": "{\"beep\":true,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "sim": "{\"beep\":true,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "status": "pass"
+  },
+  {
+   "name": "msh 指令：beep_close（輸出）",
+   "real": "[]",
+   "sim": "[]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "msh 指令：beep_close（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "sim": "{\"beep\":false,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "status": "pass"
+  },
+  {
+   "name": "msh 指令：list_sem（輸出）",
+   "real": "[[\"sem3\",\"000\",\"0\"],[\"rx_sem\",\"000\",\"1:serial\"],[\"e0\",\"000\",\"0\"],[\"tx_wait\",\"000\",\"0\"],[\"shrx\",\"000\",\"0\"],[\"heap\",\"001\",\"0\"]]",
+   "sim": "[[\"sem3\",\"000\",\"0\"],[\"rx_sem\",\"000\",\"1:serial\"],[\"e0\",\"000\",\"0\"],[\"tx_wait\",\"000\",\"0\"],[\"shrx\",\"000\",\"0\"],[\"heap\",\"001\",\"0\"]]",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "name": "msh 指令：list_sem（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "sim": "{\"beep\":false,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "status": "pass"
+  },
+  {
+   "name": "msh 指令：list_thread（輸出）",
+   "real": "[[\"mqtt0\",\"10\",\"suspend\",\"0x00001000\"],[\"serial\",\"25\",\"suspend\",\"0x00000400\"],[\"phy\",\"30\",\"suspend\",\"0x00000400\"],[\"tshell\",\"20\",\"ready\",\"0x00001000\"],[\"tcpip\",\"10\",\"suspend\",\"0x00000400\"],[\"etx\",\"12\",\"suspend\",\"0x00000400\"],[\"erx\",\"12\",\"suspend\",\"0x00000400\"],[\"tidle\",\"31\",\"ready\",\"0x00000400\"],[\"main\",\"10\",\"suspend\",\"0x00000800\"]]",
+   "sim": "[[\"mqtt0\",\"10\",\"suspend\",\"0x00001000\"],[\"serial\",\"25\",\"suspend\",\"0x00000400\"],[\"phy\",\"30\",\"suspend\",\"0x00000400\"],[\"tshell\",\"20\",\"ready\",\"0x00001000\"],[\"tcpip\",\"10\",\"suspend\",\"0x00000400\"],[\"etx\",\"12\",\"suspend\",\"0x00000400\"],[\"erx\",\"12\",\"suspend\",\"0x00000400\"],[\"tidle\",\"31\",\"ready\",\"0x00000400\"],[\"main\",\"10\",\"suspend\",\"0x00000800\"]]",
+   "status": "pass",
+   "note": "比名稱、優先權、狀態、堆疊大小"
+  },
+  {
+   "name": "msh 指令：list_thread（蜂鳴器／馬達）",
+   "real": "{\"beep\":false,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "sim": "{\"beep\":false,\"steps\":-3,\"fwd\":11,\"back\":14}",
+   "status": "pass"
+  },
+  {
+   "name": "沒有其他流量時的 PINGREQ 間隔",
+   "real": "20.05、20 秒",
+   "sim": "20.01、20.01 秒",
+   "status": "pass",
+   "note": "有流量時實機會因「經過秒數取整數」偏到 20.85 秒，模擬器用同樣的取整公式，但兩邊事件時間點不同，所以只比沒有流量的間隔"
+  }
+ ],
+ "counts": {
+  "pass": 36,
+  "fail": 1
+ },
+ "after": "模擬器在錄這組資料之前就凍結（程式檔 SHA-1 前後相同），錄完沒有修改。"
+}

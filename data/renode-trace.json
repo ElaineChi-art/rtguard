@@ -1,0 +1,1161 @@
+{
+ "source": "Renode 1.17.1 虛擬 STM32F407（atk-explorer 板）上執行的 RT-Thread 3.1.2 韌體；第 11 章智慧保全系統、第 10 章 DHT11＋OneNET 上傳。替代 OneNET 為本機 MQTT 伺服器。",
+ "captured": "2026-12-13",
+ "ch11": {
+  "boot_banner": [
+   " \\ | /",
+   "- RT -     Thread Operating System",
+   " / | \\     3.1.2 build Dec  8 2026",
+   " 2006 - 2019 Copyright by rt-thread team",
+   "lwIP-2.0.2 initialized!",
+   "[I/SAL_SOC] Socket Abstraction Layer initialize success."
+  ],
+  "mqtt_boot_log": [
+   "[D/onenet.mqtt] Enter mqtt_connect_callback!",
+   "[D/mqtt] ipv4 address port: 6002",
+   "[D/mqtt] HOST = '183.230.40.39'",
+   "[E/mqtt] connect err!",
+   "[E/mqtt] Net connect error(-2).",
+   "[D/onenet.mqtt] Enter mqtt_offline_callback!",
+   "[I/onenet.mqtt] RT-Thread OneNET package(V1.0.0) initialize success.",
+   "[D/mqtt] restart!",
+   "[D/onenet.mqtt] Enter mqtt_connect_callback!",
+   "[D/mqtt] ipv4 address port: 6002",
+   "[D/mqtt] HOST = '183.230.40.39'",
+   "[I/mqtt] MQTT server connect success.",
+   "[D/onenet.mqtt] Enter mqtt_online_callback!"
+  ],
+  "mqtt_connected_vt_s": 7.356,
+  "msh": {
+   "version": [
+    " \\ | /",
+    "- RT -     Thread Operating System",
+    " / | \\     3.1.2 build Dec  8 2026",
+    " 2006 - 2019 Copyright by rt-thread team"
+   ],
+   "list_thread": [
+    "thread pri  status      sp     stack size max used left tick  error",
+    "------ ---  ------- ---------- ----------  ------  ---------- ---",
+    "mqtt0   10  suspend 0x000001ac 0x00001000    29%   0x00000002 000",
+    "serial  25  suspend 0x000000bc 0x00000400    18%   0x0000000a 000",
+    "phy     30  suspend 0x000000bc 0x00000400    22%   0x00000002 000",
+    "tshell  20  ready   0x00000174 0x00001000    10%   0x00000005 000",
+    "tcpip   10  suspend 0x000000f0 0x00000400    70%   0x00000014 000",
+    "etx     12  suspend 0x000000ac 0x00000400    16%   0x00000010 000",
+    "erx     12  suspend 0x000000b4 0x00000400    48%   0x00000010 000",
+    "tidle   31  ready   0x00000064 0x00000400    14%   0x0000000a 000",
+    "main    10  suspend 0x00000150 0x00000800    33%   0x0000000f 000"
+   ],
+   "list_sem": [
+    "semaphore v   suspend thread",
+    "-------- --- --------------",
+    "sem3     000 0",
+    "rx_sem   000 1:serial",
+    "e0       000 0",
+    "tx_wait  000 0",
+    "shrx     000 0",
+    "heap     001 0"
+   ],
+   "list_mutex": [
+    "mutex      owner  hold suspend thread",
+    "-------- -------- ---- --------------",
+    "MQTT0    (NULL)   0000 0",
+    "pmtx0    (NULL)   0000 0",
+    "sal_lock (NULL)   0000 0",
+    "fslock   (NULL)   0000 0",
+    "mu0      (NULL)   0000 0"
+   ],
+   "list_event": [
+    "event      set    suspend thread",
+    "-----  ---------- --------------"
+   ],
+   "list_mailbox": [
+    "mailbox entry size suspend thread",
+    "------- ----  ---- --------------",
+    "mbox2   0000  0010 0",
+    "mbox0   0000  0008 1:tcpip",
+    "etxmb   0000  0008 1:etx",
+    "erxmb   0000  0008 1:erx"
+   ],
+   "list_msgqueue": [
+    "msgqueue entry suspend thread",
+    "-------- ----  --------------"
+   ],
+   "list_mempool": [
+    "mempool block total free suspend thread",
+    "------- ----  ----  ---- --------------"
+   ],
+   "list_timer": [
+    "timer   periodic   timeout       flag",
+    "------ ---------- ---------- -----------",
+    "mqtt0  0x00004e20 0x000069ef activated",
+    "serial 0x00000000 0x00000000 deactivated",
+    "phy    0x000003e8 0x00002748 activated",
+    "tshell 0x00000000 0x00000000 deactivated",
+    "tcpip  0x00000064 0x00002711 activated",
+    "etx    0x00000000 0x00000000 deactivated",
+    "erx    0x00000000 0x00000000 deactivated",
+    "tidle  0x00000000 0x00000000 deactivated",
+    "main   0x000001f4 0x00002747 activated",
+    "current tick:0x000026fb"
+   ],
+   "list_device": [
+    "device         type         ref count",
+    "------ -------------------- ----------",
+    "MQTT0  Pipe                 2       ",
+    "e0     Network Interface    0       ",
+    "uart3  Character Device     1       ",
+    "uart1  Character Device     2       ",
+    "pin    Miscellaneous Device 0       "
+   ],
+   "free": [
+    "total memory: 82172",
+    "used memory : 33792",
+    "maximum allocated memory: 35844"
+   ],
+   "help": [
+    "RT-Thread shell commands:",
+    "ping             - ping network host",
+    "onenet_upload_cycle - send data to OneNET cloud cycle",
+    "onenet_mqtt_publish_digit - send digit data to onenet cloud",
+    "onenet_mqtt_publish_string - send string data to onenet cloud",
+    "onenet_set_cmd_rsp - set cmd response function",
+    "onenet_mqtt_init - OneNET cloud mqtt initializate",
+    "beep_open        - buzzer on",
+    "beep_close       - buzzer off",
+    "uart3_433mhz_init - start 433MHz receiver on uart3",
+    "uln2003_forwards - stepper motor forwards one cycle",
+    "uln2003_backwards - stepper motor backwards one cycle",
+    "list_fd          - list file descriptor",
+    "version          - show RT-Thread version information",
+    "list_thread      - list thread",
+    "list_sem         - list semaphore in system",
+    "list_event       - list event in system",
+    "list_mutex       - list mutex in system",
+    "list_mailbox     - list mail box in system",
+    "list_msgqueue    - list message queue in system",
+    "list_mempool     - list memory pool in system",
+    "list_timer       - list timer in system",
+    "list_device      - list device in system",
+    "help             - RT-Thread shell help.",
+    "ls               - List information about the FILEs.",
+    "cp               - Copy SOURCE to DEST.",
+    "mv               - Rename SOURCE to DEST.",
+    "cat              - Concatenate FILE(s)",
+    "rm               - Remove(unlink) the FILE(s).",
+    "cd               - Change the shell working directory.",
+    "pwd              - Print the name of the current working directory.",
+    "mkdir            - Create the DIRECTORY.",
+    "mkfs             - format disk with file system",
+    "df               - disk free",
+    "echo             - echo string to file",
+    "ifconfig         - list the information of network interfaces",
+    "dns              - list the information of dns",
+    "netstat          - list the information of TCP / IP",
+    "ps               - List threads in the system.",
+    "time             - Execute command with time.",
+    "free             - Show the memory usage in the system.",
+    "reboot           - Reboot System"
+   ],
+   "list_thread_end": [
+    "thread pri  status      sp     stack size max used left tick  error",
+    "------ ---  ------- ---------- ----------  ------  ---------- ---",
+    "mqtt0   10  suspend 0x00000234 0x00001000    30%   0x00000002 000",
+    "serial  25  suspend 0x00000144 0x00000400    80%   0x00000004 000",
+    "phy     30  suspend 0x000000bc 0x00000400    22%   0x00000002 000",
+    "tshell  20  ready   0x00000174 0x00001000    11%   0x00000001 000",
+    "tcpip   10  suspend 0x000000f0 0x00000400    70%   0x00000014 000",
+    "etx     12  suspend 0x000000ac 0x00000400    16%   0x00000010 000",
+    "erx     12  suspend 0x000000b4 0x00000400    48%   0x00000010 000",
+    "tidle   31  ready   0x00000064 0x00000400    14%   0x00000014 000",
+    "main    10  suspend 0x00000150 0x00000800    33%   0x0000000f 000"
+   ],
+   "list_timer_end": [
+    "timer   periodic   timeout       flag",
+    "------ ---------- ---------- -----------",
+    "mqtt0  0x00004a38 0x00010a1a activated",
+    "serial 0x00000000 0x00000000 deactivated",
+    "phy    0x000003e8 0x0000cf40 activated",
+    "tshell 0x0000000a 0x0000cad9 deactivated",
+    "tcpip  0x00000064 0x0000cbe9 activated",
+    "etx    0x00000000 0x00000000 deactivated",
+    "erx    0x00000000 0x00000000 deactivated",
+    "tidle  0x00000000 0x00000000 deactivated",
+    "main   0x000001f4 0x0000cd4b activated",
+    "current tick:0x0000cb98"
+   ]
+  },
+  "events": [
+   {
+    "ev": "rf433",
+    "sensor": "gate",
+    "uart": [
+     "[433MHz] gate: door opened!",
+     "[D/onenet.task] buffer :{\"gate\":2}"
+    ],
+    "hw": {
+     "beep": true,
+     "steps": 0,
+     "fwd": 0,
+     "back": 0,
+     "shaftDeg": 0.0,
+     "rotorDeg": 0
+    }
+   },
+   {
+    "ev": "rf433",
+    "sensor": "gate",
+    "uart": [
+     "[433MHz] gate: door opened!",
+     "[D/onenet.task] buffer :{\"gate\":3}"
+    ],
+    "hw": {
+     "beep": true,
+     "steps": 0,
+     "fwd": 0,
+     "back": 0,
+     "shaftDeg": 0.0,
+     "rotorDeg": 0
+    }
+   },
+   {
+    "ev": "rf433",
+    "sensor": "smoke",
+    "uart": [
+     "[433MHz] smoke: smoke detected!",
+     "[D/onenet.task] buffer :{\"smoke\":2}"
+    ],
+    "hw": {
+     "beep": true,
+     "steps": 0,
+     "fwd": 0,
+     "back": 0,
+     "shaftDeg": 0.0,
+     "rotorDeg": 0
+    }
+   },
+   {
+    "ev": "rf433",
+    "sensor": "unknown",
+    "uart": [],
+    "hw": {
+     "beep": true,
+     "steps": 0,
+     "fwd": 0,
+     "back": 0,
+     "shaftDeg": 0.0,
+     "rotorDeg": 0
+    }
+   },
+   {
+    "ev": "rf433",
+    "sensor": "infrared",
+    "uart": [
+     "[433MHz] infrared: someone is moving!",
+     "[D/onenet.task] buffer :{\"infrared\":2}"
+    ],
+    "hw": {
+     "beep": true,
+     "steps": 0,
+     "fwd": 0,
+     "back": 0,
+     "shaftDeg": 0.0,
+     "rotorDeg": 0
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "beepclose",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 9",
+     "recv msg is beepclose"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 0,
+     "fwd": 0,
+     "back": 0,
+     "shaftDeg": 0.0,
+     "rotorDeg": 0
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "forward",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 7",
+     "recv msg is forward"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 4,
+     "fwd": 4,
+     "back": 0,
+     "shaftDeg": 0.703,
+     "rotorDeg": 360
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "forward",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 7",
+     "recv msg is forward"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 8,
+     "fwd": 8,
+     "back": 0,
+     "shaftDeg": 1.406,
+     "rotorDeg": 720
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "backward",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 8",
+     "recv msg is backward"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 5,
+     "fwd": 8,
+     "back": 3,
+     "shaftDeg": 0.879,
+     "rotorDeg": 450
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "backward",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 8",
+     "recv msg is backward"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 1,
+     "fwd": 8,
+     "back": 7,
+     "shaftDeg": 0.176,
+     "rotorDeg": 90
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "forward",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 7",
+     "recv msg is forward"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 4,
+     "fwd": 11,
+     "back": 7,
+     "shaftDeg": 0.703,
+     "rotorDeg": 360
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "beepopen",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 8",
+     "recv msg is beepopen"
+    ],
+    "hw": {
+     "beep": true,
+     "steps": 4,
+     "fwd": 11,
+     "back": 7,
+     "shaftDeg": 0.703,
+     "rotorDeg": 360
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "beepclose",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 9",
+     "recv msg is beepclose"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 4,
+     "fwd": 11,
+     "back": 7,
+     "shaftDeg": 0.703,
+     "rotorDeg": 360
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "forwardxyz",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 10",
+     "recv msg is forwardxyz"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 4,
+     "fwd": 11,
+     "back": 7,
+     "shaftDeg": 0.703,
+     "rotorDeg": 360
+    }
+   },
+   {
+    "ev": "cmd",
+    "data": "beepclose",
+    "uart": [
+     "[D/onenet.mqtt] topic $creq/<uuid> receive a message",
+     "[D/onenet.mqtt] message length is 9",
+     "recv msg is beepclose"
+    ],
+    "hw": {
+     "beep": false,
+     "steps": 4,
+     "fwd": 11,
+     "back": 7,
+     "shaftDeg": 0.703,
+     "rotorDeg": 360
+    }
+   },
+   {
+    "ev": "msh",
+    "cmd": "beep_open",
+    "uart": [],
+    "hw": {
+     "beep": true,
+     "steps": 4,
+     "fwd": 11,
+     "back": 7,
+     "shaftDeg": 0.703,
+     "rotorDeg": 360
+    }
+   },
+   {
+    "ev": "msh",
+    "cmd": "uln2003_forwards",
+    "uart": [],
+    "hw": {
+     "beep": true,
+     "steps": 8,
+     "fwd": 15,
+     "back": 7,
+     "shaftDeg": 1.406,
+     "rotorDeg": 720
+    }
+   },
+   {
+    "ev": "msh",
+    "cmd": "beep_close",
+    "uart": [],
+    "hw": {
+     "beep": false,
+     "steps": 8,
+     "fwd": 15,
+     "back": 7,
+     "shaftDeg": 1.406,
+     "rotorDeg": 720
+    }
+   }
+  ],
+  "packets": [
+   {
+    "t": 0.0,
+    "dir": "up",
+    "type": "CONNECT",
+    "hex": {
+     "fixed": "102b",
+     "varHeader": "00044d51545404c2001e",
+     "payloadFieldLengths": [
+      9,
+      6,
+      12
+     ],
+     "note": "client id / username / password 是書上範例帳號，已移除"
+    }
+   },
+   {
+    "t": 0.008,
+    "dir": "down",
+    "type": "CONNACK",
+    "hex": "20020000"
+   },
+   {
+    "t": 3.4865,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32140003246470000003000a7b2267617465223a327d"
+   },
+   {
+    "t": 3.4892,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 6.5513,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32140003246470000003000a7b2267617465223a337d"
+   },
+   {
+    "t": 6.5536,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 9.6024,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32150003246470000003000b7b22736d6f6b65223a327d"
+   },
+   {
+    "t": 9.6039,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 15.6929,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32180003246470000003000e7b22696e667261726564223a327d"
+   },
+   {
+    "t": 15.6949,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 18.3212,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3035",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "beepclose"
+    }
+   },
+   {
+    "t": 20.324,
+    "dir": "up",
+    "type": "PINGREQ",
+    "hex": "c000"
+   },
+   {
+    "t": 20.3246,
+    "dir": "down",
+    "type": "PINGRESP",
+    "hex": "d000"
+   },
+   {
+    "t": 20.9524,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3033",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "forward"
+    }
+   },
+   {
+    "t": 23.5801,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3033",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "forward"
+    }
+   },
+   {
+    "t": 26.209,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3034",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "backward"
+    }
+   },
+   {
+    "t": 28.8471,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3034",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "backward"
+    }
+   },
+   {
+    "t": 31.4793,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3033",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "forward"
+    }
+   },
+   {
+    "t": 34.1041,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3034",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "beepopen"
+    }
+   },
+   {
+    "t": 36.7312,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3035",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "beepclose"
+    }
+   },
+   {
+    "t": 39.3503,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3036",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "forwardxyz"
+    }
+   },
+   {
+    "t": 40.3532,
+    "dir": "up",
+    "type": "PINGREQ",
+    "hex": "c000"
+   },
+   {
+    "t": 40.3545,
+    "dir": "down",
+    "type": "PINGRESP",
+    "hex": "d000"
+   },
+   {
+    "t": 41.9932,
+    "dir": "down",
+    "type": "PUBLISH",
+    "hex": {
+     "fixed": "3035",
+     "topicLen": 42,
+     "topic": "$creq/<uuid>",
+     "payload": "beepclose"
+    }
+   }
+  ]
+ },
+ "ch10": {
+  "msh": {
+   "version": [
+    " \\ | /",
+    "- RT -     Thread Operating System",
+    " / | \\     3.1.2 build Dec  8 2026",
+    " 2006 - 2019 Copyright by rt-thread team"
+   ],
+   "list_thread": [
+    "thread pri  status      sp     stack size max used left tick  error",
+    "------ ---  ------- ---------- ----------  ------  ---------- ---",
+    "phy     30  suspend 0x000000c0 0x00000400    22%   0x00000002 000",
+    "tshell  20  ready   0x00000178 0x00001000    10%   0x00000006 000",
+    "tcpip   10  suspend 0x000000ec 0x00000400    36%   0x00000014 000",
+    "etx     12  suspend 0x000000b0 0x00000400    17%   0x00000010 000",
+    "erx     12  suspend 0x000000b8 0x00000400    48%   0x00000010 000",
+    "tidle   31  ready   0x00000068 0x00000400    10%   0x00000009 000",
+    "main    10  suspend 0x00000144 0x00000800    33%   0x0000000f 000"
+   ],
+   "list_sem": [
+    "semaphore v   suspend thread",
+    "-------- --- --------------",
+    "e0       000 0",
+    "tx_wait  000 0",
+    "shrx     000 0",
+    "heap     001 0"
+   ],
+   "list_mailbox": [
+    "mailbox entry size suspend thread",
+    "------- ----  ---- --------------",
+    "mbox0   0000  0008 1:tcpip",
+    "etxmb   0000  0008 1:etx",
+    "erxmb   0000  0008 1:erx"
+   ],
+   "list_timer": [
+    "timer   periodic   timeout       flag",
+    "------ ---------- ---------- -----------",
+    "phy    0x000003e8 0x000017a7 activated",
+    "tshell 0x00000000 0x00000000 deactivated",
+    "tcpip  0x00000064 0x000014b5 activated",
+    "etx    0x00000000 0x00000000 deactivated",
+    "erx    0x00000000 0x00000000 deactivated",
+    "tidle  0x00000000 0x00000000 deactivated",
+    "main   0x000001f4 0x000015b3 activated",
+    "current tick:0x0000147a"
+   ],
+   "free": [
+    "total memory: 82544",
+    "used memory : 22804",
+    "maximum allocated memory: 22876"
+   ],
+   "list_thread_upload": [
+    "thread   pri  status      sp     stack size max used left tick  error",
+    "-------- ---  ------- ---------- ----------  ------  ---------- ---",
+    "mqtt0     10  suspend 0x000001b0 0x00001000    29%   0x00000001 000",
+    "onenet_s   1  suspend 0x00000138 0x00000800    40%   0x00000002 000",
+    "phy       30  suspend 0x000000c0 0x00000400    22%   0x00000002 000",
+    "tshell    20  ready   0x00000178 0x00001000    10%   0x00000006 000",
+    "tcpip     10  suspend 0x000000ec 0x00000400    76%   0x00000014 000",
+    "etx       12  suspend 0x000000b0 0x00000400    17%   0x00000010 000",
+    "erx       12  suspend 0x000000b8 0x00000400    48%   0x00000010 000",
+    "tidle     31  ready   0x00000068 0x00000400    10%   0x00000019 000",
+    "main      10  suspend 0x00000144 0x00000800    33%   0x0000000f 000"
+   ]
+  },
+  "reads": [
+   {
+    "set": [
+     27,
+     56
+    ],
+    "uart": [
+     "Temperature:27   Humidity:56"
+    ]
+   },
+   {
+    "set": [
+     31,
+     68
+    ],
+    "uart": [
+     "Temperature:31   Humidity:68"
+    ]
+   },
+   {
+    "set": [
+     0,
+     20
+    ],
+    "uart": [
+     "Temperature:0   Humidity:20"
+    ]
+   },
+   {
+    "set": [
+     50,
+     90
+    ],
+    "uart": [
+     "Temperature:50   Humidity:90"
+    ]
+   }
+  ],
+  "uploads": [
+   {
+    "ds": "humidity",
+    "v": 56,
+    "vt": 11.683,
+    "wall": 2.19
+   },
+   {
+    "ds": "temperature",
+    "v": 27,
+    "vt": 11.951,
+    "wall": 2.459
+   },
+   {
+    "ds": "humidity",
+    "v": 56,
+    "vt": 17.107,
+    "wall": 7.613
+   },
+   {
+    "ds": "temperature",
+    "v": 27,
+    "vt": 17.471,
+    "wall": 7.977
+   },
+   {
+    "ds": "humidity",
+    "v": 56,
+    "vt": 22.618,
+    "wall": 13.125
+   },
+   {
+    "ds": "temperature",
+    "v": 27,
+    "vt": 22.993,
+    "wall": 13.499
+   },
+   {
+    "set": [
+     31,
+     68
+    ],
+    "vt": 23.598
+   },
+   {
+    "ds": "humidity",
+    "v": 68,
+    "vt": 28.162,
+    "wall": 18.672
+   },
+   {
+    "ds": "temperature",
+    "v": 31,
+    "vt": 28.52,
+    "wall": 19.026
+   },
+   {
+    "ds": "humidity",
+    "v": 68,
+    "vt": 33.659,
+    "wall": 24.166
+   },
+   {
+    "ds": "temperature",
+    "v": 31,
+    "vt": 34.039,
+    "wall": 24.545
+   },
+   {
+    "ds": "humidity",
+    "v": 68,
+    "vt": 39.231,
+    "wall": 29.741
+   },
+   {
+    "ds": "temperature",
+    "v": 31,
+    "vt": 39.564,
+    "wall": 30.07
+   },
+   {
+    "set": [
+     24,
+     45
+    ],
+    "vt": 40.177
+   },
+   {
+    "ds": "humidity",
+    "v": 45,
+    "vt": 44.744,
+    "wall": 35.253
+   },
+   {
+    "ds": "temperature",
+    "v": 24,
+    "vt": 45.087,
+    "wall": 35.593
+   },
+   {
+    "ds": "humidity",
+    "v": 45,
+    "vt": 50.2368,
+    "wall": 40.742
+   },
+   {
+    "ds": "temperature",
+    "v": 24,
+    "vt": 50.604,
+    "wall": 41.11
+   },
+   {
+    "ds": "humidity",
+    "v": 45,
+    "vt": 55.7957,
+    "wall": 46.31
+   },
+   {
+    "ds": "temperature",
+    "v": 24,
+    "vt": 56.132,
+    "wall": 46.64
+   }
+  ],
+  "packets": [
+   {
+    "t": 0.0,
+    "dir": "up",
+    "type": "CONNECT",
+    "hex": {
+     "fixed": "102b",
+     "varHeader": "00044d51545404c2001e",
+     "payloadFieldLengths": [
+      9,
+      6,
+      12
+     ],
+     "note": "client id / username / password 是書上範例帳號，已移除"
+    }
+   },
+   {
+    "t": 0.0004,
+    "dir": "down",
+    "type": "CONNACK",
+    "hex": "20020000"
+   },
+   {
+    "t": 2.2108,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32190003246470000003000f7b2268756d6964697479223a35367d"
+   },
+   {
+    "t": 2.2133,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 2.4841,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "321c000324647000000300127b2274656d7065726174757265223a32377d"
+   },
+   {
+    "t": 2.4849,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 7.6376,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32190003246470000003000f7b2268756d6964697479223a35367d"
+   },
+   {
+    "t": 7.6394,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 8.006,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "321c000324647000000300127b2274656d7065726174757265223a32377d"
+   },
+   {
+    "t": 8.0063,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 13.1501,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32190003246470000003000f7b2268756d6964697479223a35367d"
+   },
+   {
+    "t": 13.1528,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 13.5272,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "321c000324647000000300127b2274656d7065726174757265223a32377d"
+   },
+   {
+    "t": 13.5277,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 18.6982,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32190003246470000003000f7b2268756d6964697479223a36387d"
+   },
+   {
+    "t": 18.6995,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 19.0511,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "321c000324647000000300127b2274656d7065726174757265223a33317d"
+   },
+   {
+    "t": 19.0514,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 20.0496,
+    "dir": "up",
+    "type": "PINGREQ",
+    "hex": "c000"
+   },
+   {
+    "t": 20.0498,
+    "dir": "down",
+    "type": "PINGRESP",
+    "hex": "d000"
+   },
+   {
+    "t": 24.1926,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32190003246470000003000f7b2268756d6964697479223a36387d"
+   },
+   {
+    "t": 24.1939,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 24.5716,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "321c000324647000000300127b2274656d7065726174757265223a33317d"
+   },
+   {
+    "t": 24.5722,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 29.7585,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32190003246470000003000f7b2268756d6964697479223a36387d"
+   },
+   {
+    "t": 29.7611,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 30.0946,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "321c000324647000000300127b2274656d7065726174757265223a33317d"
+   },
+   {
+    "t": 30.0952,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 35.2807,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32190003246470000003000f7b2268756d6964697479223a34357d"
+   },
+   {
+    "t": 35.2848,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 35.6171,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "321c000324647000000300127b2274656d7065726174757265223a32347d"
+   },
+   {
+    "t": 35.6211,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 40.7707,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "32190003246470000003000f7b2268756d6964697479223a34357d"
+   },
+   {
+    "t": 40.7727,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   },
+   {
+    "t": 40.776,
+    "dir": "up",
+    "type": "PINGREQ",
+    "hex": "c000"
+   },
+   {
+    "t": 40.7762,
+    "dir": "down",
+    "type": "PINGRESP",
+    "hex": "d000"
+   },
+   {
+    "t": 40.7779,
+    "dir": "up",
+    "type": "PINGREQ",
+    "hex": "c000"
+   },
+   {
+    "t": 40.7779,
+    "dir": "down",
+    "type": "PINGRESP",
+    "hex": "d000"
+   },
+   {
+    "t": 41.1364,
+    "dir": "up",
+    "type": "PUBLISH",
+    "hex": "321c000324647000000300127b2274656d7065726174757265223a32347d"
+   },
+   {
+    "t": 41.1365,
+    "dir": "down",
+    "type": "PUBACK",
+    "hex": "40020000"
+   }
+  ]
+ }
+}

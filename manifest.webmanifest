@@ -1,0 +1,16 @@
+{
+  "name": "居安守護器",
+  "short_name": "居安",
+  "description": "虛擬智慧居家守護裝置與控制面板（瀏覽器內模擬 RT-Thread 韌體）",
+  "lang": "zh-Hant-TW",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f1ee",
+  "theme_color": "#1f9d55",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
