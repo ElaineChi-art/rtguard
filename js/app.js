@@ -237,7 +237,8 @@ function drawSeries(c, win, compact) {
   const ink3 = dark() ? '#7c7c84' : '#8e8e93', line = dark() ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.07)';
   const padL = compact ? 4 : 36, padR = compact ? 4 : 36, padT = 8, padB = compact ? 4 : 22;
   if (all.length < 1) { g.fillStyle = ink3; g.font = '13px sans-serif'; g.fillText('還沒有資料', padL + 8, h / 2); return; }
-  const t0 = win ? now - win : Math.min(...all.map(p => p[0])), t1 = now;
+  const first = Math.min(...all.map(p => p[0]));
+  const t0 = Math.max(win ? now - win : first, Math.min(first - 5000, now - 120000)), t1 = now;   // 資料不夠長時，視窗縮到資料範圍（至少 2 分鐘）
   const X = t => padL + (t - t0) / Math.max(1, t1 - t0) * (w - padL - padR);
   const tv = T.map(p => p[1]), hv = H.map(p => p[1]);
   const tmin = Math.min(...tv, 50) , tmax = Math.max(...tv, 0);
@@ -544,6 +545,8 @@ cloud.on('point', p => {
     ui.alarm = { key: p.id, t: p.t }; saveUI();
     cloud.addFeed('alarm', SENSORS[p.id].verb, { sensor: p.id });
     renderHero(); renderSensors(); renderFeed();
+    if (tab === 'home') { const hr = $('#h-hero').getBoundingClientRect(); if (hr.bottom < 0 || hr.top > innerHeight) $('#h-hero').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else toast('警報：' + SENSORS[p.id].verb);
     if (navigator.vibrate) try { navigator.vibrate(200); } catch (e) { }
   } else if (tab === 'home') renderClimate();
   if (tab === 'history') renderHistory();
